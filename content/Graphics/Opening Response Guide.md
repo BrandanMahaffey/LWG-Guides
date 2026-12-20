@@ -9,6 +9,4 @@ cssclasses:
 
 <p class="page-subtitle">Cheese scouting reactions — what to look for and how to respond.</p>
 
-<a class="viewer-link" data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/Opening_Response_Guide.html">Open fullscreen viewer</a>
-
-<iframe class="graphic-viewer" title="Opening Response Guide viewer" src="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/Opening_Response_Guide.html?embed=1" loading="lazy"></iframe>
+<a class="viewer-link" data-router-ignore href="../static/Graphics/Opening_Response_Guide.html">Opening Response Guide</a>

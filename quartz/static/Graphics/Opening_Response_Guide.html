@@ -73,8 +73,6 @@
 
     .canvas {
       position: absolute;
-      transform-origin: 0 0;
-      will-change: transform;
     }
 
     .canvas img,
@@ -93,6 +91,7 @@
       pointer-events: none;
     }
   </style>
+  <link rel="stylesheet" href="viewer.css">
   <script src="viewer.js" defer></script>
 </head>
 <body>
@@ -100,7 +99,7 @@
 <div class="toolbar">
   <div class="toolbar-nav">
     <button type="button" class="nav-btn" onclick="goBack()">← Back</button>
-    <a class="nav-btn" href="https://brandanmahaffey.github.io/LWG-Guides/">Home</a>
+    <a class="nav-btn" href="../../">Home</a>
   </div>
   <span>Cheese Scouting Response Guide</span>
   <button onclick="fitToScreen()">Fit to screen</button>

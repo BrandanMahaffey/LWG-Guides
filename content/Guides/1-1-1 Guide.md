@@ -83,4 +83,4 @@ You made it to the late game and have upgraded mech? You are probably having a g
 At some point before max out get a few mages for slow field. Engaging into slowfield + cata army is awful they have to bait out the slow field and come from multiple sides to try and get you to burn mana casting it in multiple spots then retreating. Slow field is a powerful lever for cata armies. 
 
 
-- <a data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/decision_making_skeleton.html">Decision Making Skeleton</a>
+- [[Graphics/Decision Making Skeleton|Decision Making Skeleton]]

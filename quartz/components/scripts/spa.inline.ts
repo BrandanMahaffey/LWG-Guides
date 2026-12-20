@@ -25,8 +25,21 @@ const isSamePage = (url: URL): boolean => {
 }
 
 // Pan/zoom graphic viewers are standalone HTML pages — SPA morph breaks their JS
-const isGraphicViewerUrl = (url: URL) =>
-  /\/static\/Graphics\/[^/]+\.html$/i.test(url.pathname)
+const isGraphicViewerUrl = (url: URL) => /\/static\/Graphics\/[^/]+\.html$/i.test(url.pathname)
+
+// Keep the resource URLs usable in Browse, search, bookmarks, and new tabs,
+// but open their standalone viewers rather than morphing an embedded preview.
+function graphicViewerDestination(url: URL): URL | undefined {
+  const match = url.pathname.match(
+    /^(.*)\/Graphics\/(Decision-Making-Skeleton|Opening-Response-Guide)(?:\.html|\/)?$/i,
+  )
+  if (!match) return
+  const file =
+    match[2].toLowerCase() === "decision-making-skeleton"
+      ? "decision_making_skeleton"
+      : "Opening_Response_Guide"
+  return new URL(`${match[1]}/static/Graphics/${file}.html`, url.origin)
+}
 
 const getOpts = ({ target }: Event): { url: URL; scroll?: boolean } | undefined => {
   if (!isElement(target)) return
@@ -71,8 +84,9 @@ function stopLoading() {
 let isNavigating = false
 let p: DOMParser
 async function _navigate(url: URL, isBack: boolean = false) {
-  if (isGraphicViewerUrl(url)) {
-    window.location.assign(url)
+  const viewer = graphicViewerDestination(url)
+  if (viewer || isGraphicViewerUrl(url)) {
+    window.location.assign(viewer ?? url)
     return
   }
 
@@ -206,6 +220,11 @@ function createRouter() {
       return window.history.forward()
     }
   })()
+}
+
+const initialViewer = graphicViewerDestination(new URL(window.location.href))
+if (initialViewer) {
+  window.location.replace(initialViewer)
 }
 
 createRouter()

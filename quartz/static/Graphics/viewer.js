@@ -1,28 +1,78 @@
-const HOME_URL = "https://brandanmahaffey.github.io/LWG-Guides/"
-
-function isEmbeddedViewer() {
-  const params = new URLSearchParams(window.location.search)
-  if (params.get("embed") === "1" || params.get("embed") === "true") return true
-  try {
-    return window.self !== window.top
-  } catch {
-    return true
-  }
-}
-
-function initEmbedMode() {
-  if (!isEmbeddedViewer()) return
-  document.body.classList.add("embed-mode")
-  const toolbar = document.querySelector(".toolbar")
-  if (toolbar) toolbar.style.display = "none"
-}
+const HOME_URL = new URL("../../", window.location.href).href
 
 function goBack() {
-  if (document.referrer) {
-    window.location.assign(document.referrer)
+  const referrer = document.referrer ? new URL(document.referrer) : undefined
+  // A bookmarked graphic page redirects here; returning to that stub would loop.
+  if (
+    referrer &&
+    !/\/graphics\/(?:decision-making-skeleton|opening-response-guide)(?:\.html|\/)?$/i.test(
+      referrer.pathname,
+    )
+  ) {
+    window.location.assign(referrer)
     return
   }
   window.location.assign(HOME_URL)
+}
+
+function initViewerBrowse() {
+  const nav = document.createElement("nav")
+  nav.className = "viewer-browse"
+  nav.setAttribute("aria-label", "Browse")
+  const tree = document.createElement("details")
+  tree.className = "browse-tree"
+  const heading = document.createElement("summary")
+  heading.textContent = "Browse"
+  tree.append(heading)
+
+  const groups = [
+    [
+      "Graphics",
+      [
+        ["Decision Making Skeleton", "static/Graphics/decision_making_skeleton.html"],
+        ["Opening Response Guide", "static/Graphics/Opening_Response_Guide.html"],
+      ],
+    ],
+    [
+      "Guides",
+      [
+        ["1-1-1 Guide", "guides/1-1-1-guide"],
+        ["2 Den", "guides/2-den"],
+        ["Beast Guide", "guides/beast-guide"],
+        ["Rax Guide", "guides/rax-guide"],
+      ],
+    ],
+  ]
+  const currentPath = window.location.pathname.replace(/\.html$/i, "").toLowerCase()
+  for (const [title, resources] of groups) {
+    const group = document.createElement("details")
+    group.className = "browse-group"
+    group.open = true
+    const summary = document.createElement("summary")
+    summary.textContent = title
+    group.append(summary)
+    const links = document.createElement("div")
+    links.className = "browse-links"
+    for (const [label, path] of resources) {
+      const link = document.createElement("a")
+      link.textContent = label
+      link.href = new URL(path, HOME_URL).href
+      if (new URL(link.href).pathname.replace(/\.html$/i, "").toLowerCase() === currentPath) {
+        link.setAttribute("aria-current", "page")
+      }
+      links.append(link)
+    }
+    group.append(links)
+    tree.append(group)
+  }
+
+  const narrow = window.matchMedia("(max-width: 800px)")
+  tree.open = !narrow.matches
+  narrow.addEventListener("change", (event) => {
+    tree.open = !event.matches
+  })
+  nav.append(tree)
+  document.body.prepend(nav)
 }
 
 function initGraphicViewer() {
@@ -30,6 +80,7 @@ function initGraphicViewer() {
   const canvas = document.getElementById("canvas")
   const img = document.getElementById("img")
   if (!viewport || !canvas || !img || viewport.dataset.viewerReady) return
+  initViewerBrowse()
   viewport.dataset.viewerReady = "1"
 
   function graphicSize(el) {
@@ -45,23 +96,34 @@ function initGraphicViewer() {
   }
 
   let scale = 1
+  let renderedScale
+  let graphicWidth = 0
+  let graphicHeight = 0
   let offsetX = 0
   let offsetY = 0
   let isDragging = false
   let startX, startY, startOffsetX, startOffsetY
 
   function applyTransform() {
-    canvas.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`
+    // Resize the vector viewport instead of magnifying a composited text layer.
+    if (renderedScale !== scale) {
+      img.style.width = `${graphicWidth * scale}px`
+      img.style.height = `${graphicHeight * scale}px`
+      renderedScale = scale
+    }
+    const pixelRatio = window.devicePixelRatio
+    const x = Math.round(offsetX * pixelRatio) / pixelRatio
+    const y = Math.round(offsetY * pixelRatio) / pixelRatio
+    canvas.style.transform = `translate(${x}px, ${y}px)`
   }
 
   function fitToScreen() {
     const vw = viewport.clientWidth
     const vh = viewport.clientHeight
-    const { w: iw, h: ih } = graphicSize(img)
-    if (vw < 1 || vh < 1 || iw < 1 || ih < 1) return
-    scale = Math.min(vw / iw, vh / ih) * 0.95
-    offsetX = (vw - iw * scale) / 2
-    offsetY = (vh - ih * scale) / 2
+    if (vw < 1 || vh < 1 || graphicWidth < 1 || graphicHeight < 1) return
+    scale = Math.min(vw / graphicWidth, vh / graphicHeight) * 0.95
+    offsetX = (vw - graphicWidth * scale) / 2
+    offsetY = (vh - graphicHeight * scale) / 2
     applyTransform()
   }
 
@@ -79,8 +141,8 @@ function initGraphicViewer() {
 
   function resetZoom() {
     scale = 1
-    offsetX = (viewport.clientWidth - graphicSize(img).w) / 2
-    offsetY = (viewport.clientHeight - graphicSize(img).h) / 2
+    offsetX = (viewport.clientWidth - graphicWidth) / 2
+    offsetY = (viewport.clientHeight - graphicHeight) / 2
     applyTransform()
   }
 
@@ -177,6 +239,7 @@ function initGraphicViewer() {
   }
 
   function ready() {
+    ;({ w: graphicWidth, h: graphicHeight } = graphicSize(img))
     fitToScreen()
     requestAnimationFrame(fitToScreen)
   }
@@ -201,11 +264,7 @@ function initGraphicViewer() {
 window.goBack = goBack
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    initEmbedMode()
-    initGraphicViewer()
-  })
+  document.addEventListener("DOMContentLoaded", initGraphicViewer)
 } else {
-  initEmbedMode()
   initGraphicViewer()
 }

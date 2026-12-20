@@ -22,7 +22,7 @@ Written openings with build tables, mid-game transitions, and how to react to sc
 
 Interactive reference visuals with pan/zoom. Best on desktop.
 
-- <a data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/decision_making_skeleton.html">Decision Making Skeleton</a> — Build order chunk theory — how to think about transitions.
-- <a data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/Opening_Response_Guide.html">Opening Response Guide</a> — Cheese scouting reactions — what to look for and how to respond.
+- [[Graphics/Decision Making Skeleton|Decision Making Skeleton]] — Build order chunk theory — how to think about transitions.
+- [[Graphics/Opening Response Guide|Opening Response Guide]] — Cheese scouting reactions — what to look for and how to respond.
 
 More guides coming as I write them.

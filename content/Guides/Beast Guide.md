@@ -69,7 +69,7 @@ Werewolves are also actually very strong in the match up as well but id recommen
 
 From here there are a lot of options depending on how things have gone. Transitions happen in **chunks** — pick them up as you have the money while macroing.
 
-- <a href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/decision_making_skeleton.html">Decision Making Skeleton</a>
+- [[Graphics/Decision Making Skeleton|Decision Making Skeleton]]
 
 ## Scouting Reactions after third
 

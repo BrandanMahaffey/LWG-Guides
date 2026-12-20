@@ -65,7 +65,7 @@ There are obviously other fine ways to follow up from the classic opening, but I
 ---
 
 ## Early game scouting 
-- <a data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/Opening_Response_Guide.html">Opening Response Guide</a>
+- [[Graphics/Opening Response Guide|Opening Response Guide]]
 
 
  *After the opening*
@@ -75,7 +75,7 @@ There are obviously other fine ways to follow up from the classic opening, but I
 ## Mid Game Transitions
 
 From here there are a lot of options depending on how things have gone. Transitions happen in **chunks** — you are expected to pick them up as you have the money, whilst normally macroing (making units / workers / houses) unless stated otherwise.
-- <a data-router-ignore href="https://brandanmahaffey.github.io/LWG-Guides/static/Graphics/decision_making_skeleton.html">Decision Making Skeleton</a>
+- [[Graphics/Decision Making Skeleton|Decision Making Skeleton]]
 
 
 ---

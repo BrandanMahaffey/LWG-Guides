@@ -244,16 +244,6 @@ article.graphic-page {
     border-radius: 0;
     line-height: inherit;
   }
-
-  .graphic-viewer {
-    display: block;
-    width: 100%;
-    height: min(75vh, 640px);
-    margin-top: 1rem;
-    border: 1px solid var(--lightgray);
-    border-radius: 6px;
-    background: #0f1117;
-  }
 }
 
 // Folder index pages (Graphics/, Guides/) — no duplicate listing or metadata chrome
