@@ -2,6 +2,20 @@
 
 The published site is built from `content/`. This document stays in the repository; it is not a page on the site.
 
+## Local setup
+
+Install Node.js 22 or later and npm 10.9.2 or later, then run:
+
+```bash
+git clone https://github.com/BrandanMahaffey/LWG-Guides.git
+cd LWG-Guides
+npm ci
+npx quartz plugin install
+npm run preview
+```
+
+Open http://localhost:8080. See [Preview changes](#preview-changes) for how the preview server handles local URLs.
+
 ## Where things live
 
 Paths below are relative to the repository root.
@@ -15,7 +29,9 @@ Paths below are relative to the repository root.
 | Site-specific styles                                    | [`quartz/styles/custom.scss`](../quartz/styles/custom.scss) |
 | Published graphics and viewer                           | [`quartz/static/Graphics/`](../quartz/static/Graphics/)     |
 
-The root `Static/Graphics/` directory also contains SVG copies. The site publishes the files under `quartz/static/Graphics/`, not those copies.
+Quartz framework code and site customizations live in `quartz/`. The `scripts/` directory contains the graphics embedding utility and its helper.
+
+The root `Static/Graphics/` directory contains separate SVG exports. The site publishes the files under `quartz/static/Graphics/`, not those exports.
 
 ## Preview changes
 
@@ -69,7 +85,7 @@ Output goes to `public/`. The [GitHub Actions workflow](../.github/workflows/dep
 
 Review and commit only the files you intend to publish, then push `main`. Do not use `v5:main`: that pushes a different local branch.
 
-For a fresh checkout, install dependencies and plugins using the commands in the [README](../README.md) before previewing or building.
+For a fresh checkout, complete [Local setup](#local-setup) before previewing or building.
 
 ## Troubleshooting
 
